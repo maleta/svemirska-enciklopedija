@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Svemirska Enciklopedija</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #050a13;
+      --cyan: #00d4ff;
+      --purple: #7c3aed;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(0, 212, 255, 0.2);
+      --border-hover: rgba(0, 212, 255, 0.5);
+      --text: #e0e8f0;
+      --text-muted: rgba(224, 232, 240, 0.5);
+      --nav-h: 60px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Stars canvas */
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* App shell */
+    #shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Nav */
+    nav#main-nav {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 6px;
+      background: rgba(5, 10, 19, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav#main-nav::-webkit-scrollbar { display: none; }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.25), rgba(124,58,237,0.35));
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .nav-logo-text {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, var(--cyan) 0%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+    }
+
+    .nav-sep {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      margin: 0 6px;
+      flex-shrink: 0;
+    }
+
+    #nav-tabs-container {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 15px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+    }
+    .nav-tab:hover {
+      color: rgba(224,232,240,0.9);
+      background: rgba(255,255,255,0.05);
+      border-color: var(--border);
+    }
+    .nav-tab.active {
+      color: var(--cyan);
+      background: rgba(0, 212, 255, 0.08);
+      border-color: rgba(0,212,255,0.3);
+    }
+
+    /* Content */
+    #content {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Viewer (left 60%) */
+    #viewer-area {
+      position: relative;
+      flex: 0 0 60%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Ambient glow behind model */
+    #viewer-area .viewer-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 45%, rgba(124,58,237,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 60% 60%, rgba(0,212,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    model-viewer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      --progress-bar-color: var(--cyan);
+      --progress-mask: transparent;
+    }
+
+    #sketchfab-container {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    #sketchfab-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Gradient overlays on viewer */
+    #viewer-area .viewer-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, transparent 60%, rgba(5,10,19,0.6) 100%),
+        linear-gradient(to top, rgba(5,10,19,0.7) 0%, transparent 30%),
+        linear-gradient(to bottom, rgba(5,10,19,0.4) 0%, transparent 20%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Scan lines subtle effect */
+    #viewer-area .viewer-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(0,212,255,0.015) 2px,
+        rgba(0,212,255,0.015) 3px
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Right border glow */
+    #viewer-area::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(0,212,255,0.3) 30%,
+        rgba(124,58,237,0.3) 60%,
+        transparent 100%
+      );
+      z-index: 4;
+    }
+
+    /* Viewer label overlay */
+    #viewer-label {
+      position: absolute;
+      bottom: 28px;
+      left: 32px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    #viewer-label .vl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px 3px 7px;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    #viewer-label .vl-badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    #viewer-label .vl-name {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 0%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    #viewer-label .vl-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-weight: 400;
+    }
+
+    /* Loading indicator */
+    #viewer-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 6;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    #viewer-loading.hidden { opacity: 0; }
+    .loading-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(0,212,255,0.1);
+      border-top-color: var(--cyan);
+      animation: spin 0.9s linear infinite;
+    }
+    .loading-text {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Info panel (right 40%, BlokJS) */
+    #app {
+      flex: 0 0 40%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 22px 20px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0,212,255,0.15) transparent;
+    }
+    #app::-webkit-scrollbar { width: 3px; }
+    #app::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.15); border-radius: 2px; }
+
+    /* Panel label */
+    .panel-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Item list */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 4px;
+    }
+
+    .item-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+    }
+    .item-btn:hover {
+      background: rgba(255,255,255,0.04);
+      color: rgba(224,232,240,0.85);
+      border-color: var(--border);
+    }
+    .item-btn.active {
+      background: rgba(0, 212, 255, 0.07);
+      border-color: rgba(0,212,255,0.3);
+      color: var(--cyan);
+    }
+    .item-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      flex-shrink: 0;
+      transition: background 0.16s;
+    }
+    .item-btn.active .item-dot {
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan);
+    }
+    .item-name {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .item-sub {
+      font-size: 11px;
+      opacity: 0.55;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    /* Divider */
+    .panel-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+      margin: 18px 0;
+    }
+
+    /* Facts grid */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .fact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .fact-card:hover {
+      border-color: rgba(0,212,255,0.35);
+      background: rgba(0,212,255,0.04);
+    }
+    .fact-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .fact-value {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    /* Description */
+    .desc-text {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: rgba(224, 232, 240, 0.72);
+      font-weight: 400;
+    }
+
+    /* Official link button */
+    .official-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      text-decoration: none;
+      transition: all 0.16s;
+      letter-spacing: 0.3px;
+    }
+    .official-link:hover {
+      background: rgba(0,212,255,0.07);
+      border-color: rgba(0,212,255,0.5);
+    }
+    .official-link-arrow {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* ISS live data */
+    .live-section-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .live-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+      animation: livepulse 1.4s ease-in-out infinite;
+    }
+    @keyframes livepulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+      50% { opacity: 0.6; box-shadow: 0 0 0 4px rgba(34,197,94,0); }
+    }
+    .live-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #22c55e;
+    }
+    .fact-card.fact-live {
+      border-color: rgba(34,197,94,0.25);
+      background: rgba(34,197,94,0.04);
+    }
+    .fact-card.fact-live .fact-label {
+      color: rgba(34,197,94,0.65);
+    }
+    .fact-card.fact-live .fact-value {
+      color: #86efac;
+    }
+
+    /* No-model placeholder */
+    #no-model-placeholder {
+      display: none;
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 5;
+    }
+    #no-model-placeholder.visible {
+      display: flex;
+    }
+    .no-model-icon {
+      font-size: 52px;
+      opacity: 0.25;
+    }
+    .no-model-text {
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    /* Credits */
+    #credits-overlay {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: rgba(224,232,240,0.28);
+      z-index: 10;
+      white-space: nowrap;
+    }
+    #credits-overlay a {
+      color: rgba(0,212,255,0.4);
+      text-decoration: none;
+    }
+    #credits-overlay a:hover {
+      color: var(--cyan);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      #content { flex-direction: column; }
+      #viewer-area { flex: 0 0 38vh; }
+      #viewer-area::after { display: none; }
+      #app { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div id="shell">
+    <nav id="main-nav">
+      <div class="nav-logo">
+        <div class="nav-logo-icon">🚀</div>
+        <span class="nav-logo-text">Svemirska Enciklopedija</span>
+      </div>
+      <div class="nav-sep"></div>
+      <div id="nav-tabs-container"></div>
+    </nav>
+
+    <div id="content">
+      <!-- 3D viewer - outside BlokJS to avoid re-creation on state changes -->
+      <div id="viewer-area">
+        <div class="viewer-bg"></div>
+        <model-viewer
+          id="model-viewer-el"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="1000"
+          shadow-intensity="0.5"
+          exposure="1.1"
+          style="width:100%;height:100%;background:transparent;"
+        ></model-viewer>
+        <div id="sketchfab-container" style="display:none">
+          <iframe id="sketchfab-frame" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+        <div id="no-model-placeholder">
+          <div class="no-model-icon">🛰</div>
+          <div class="no-model-text">3D model nije dostupan</div>
+        </div>
+        <div id="credits-overlay">
+          <a href="https://science.nasa.gov/3d-resources/" target="_blank">NASA 3D</a> ·
+          <a href="https://sketchfab.com" target="_blank">Sketchfab</a> ·
+          ESA CC BY-NC 3.0 IGO
+        </div>
+        <div class="viewer-vignette"></div>
+        <div class="viewer-scanlines"></div>
+        <div id="viewer-loading">
+          <div class="loading-ring"></div>
+          <div class="loading-text">Ucitavanje modela</div>
+        </div>
+        <div id="viewer-label">
+          <div class="vl-badge" id="vl-badge">3D model</div>
+          <div class="vl-name" id="vl-name"></div>
+          <div class="vl-subtitle" id="vl-subtitle"></div>
+        </div>
+      </div>
+
+      <!-- Info panel managed by BlokJS -->
+      <div id="app"></div>
+    </div>
+  </div>
+
+  <script src="sections/stations.js"></script>
+  <script src="sections/telescopes.js"></script>
+  <script src="sections/rovers.js"></script>
+  <script src="sections/probes.js"></script>
+  <script src="sections/interstellar.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@maleta/blokjs/dist/blokjs.min.js"></script>
+
+  <script>
+    // ---- Star field animation ----
+    ;(function initStars() {
+      const canvas = document.getElementById('stars')
+      const ctx = canvas.getContext('2d')
+      let stars = []
+      let frame = 0
+
+      function resize() {
+        canvas.width = window.innerWidth
+        canvas.height = window.innerHeight
+        generateStars()
+      }
+
+      function generateStars() {
+        stars = []
+        const count = Math.floor((canvas.width * canvas.height) / 2800)
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.3 + 0.2,
+            alpha: Math.random() * 0.6 + 0.15,
+            speed: Math.random() * 0.012 + 0.003,
+            phase: Math.random() * Math.PI * 2,
+            color: Math.random() < 0.1 ? '#a78bfa' : Math.random() < 0.15 ? '#7dd3fc' : '#ffffff'
+          })
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        frame++
+        for (const s of stars) {
+          const flicker = 0.7 + 0.3 * Math.sin(frame * s.speed + s.phase)
+          ctx.globalAlpha = s.alpha * flicker
+          ctx.fillStyle = s.color
+          ctx.beginPath()
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
+          ctx.fill()
+        }
+        ctx.globalAlpha = 1
+        requestAnimationFrame(draw)
+      }
+
+      window.addEventListener('resize', resize)
+      resize()
+      draw()
+    })()
+
+    // ---- Viewer helpers ----
+    function updateViewer(item) {
+      const mv = document.getElementById('model-viewer-el')
+      const sfContainer = document.getElementById('sketchfab-container')
+      const sfFrame = document.getElementById('sketchfab-frame')
+      const loading = document.getElementById('viewer-loading')
+      const noModel = document.getElementById('no-model-placeholder')
+      const vlName = document.getElementById('vl-name')
+      const vlSub = document.getElementById('vl-subtitle')
+      const vlBadge = document.getElementById('vl-badge')
+
+      if (!item || !mv) return
+
+      vlName.textContent = item.name || ''
+      vlSub.textContent = item.subtitle || ''
+      noModel.classList.remove('visible')
+
+      if (item.sketchfabId) {
+        sfContainer.style.display = 'block'
+        mv.style.display = 'none'
+        loading.classList.add('hidden')
+        vlBadge.textContent = 'Sketchfab 3D'
+        sfFrame.src = `https://sketchfab.com/models/${item.sketchfabId}/embed?autostart=1&ui_infos=0&ui_controls=1&ui_stop=0&transparent=0`
+      } else if (item.modelUrl) {
+        sfContainer.style.display = 'none'
+        mv.style.display = 'block'
+        loading.classList.remove('hidden')
+        vlBadge.textContent = '3D model'
+        mv.setAttribute('src', item.modelUrl)
+        const onLoad = () => loading.classList.add('hidden')
+        mv.addEventListener('load', onLoad, { once: true })
+        mv.addEventListener('error', onLoad, { once: true })
+      } else {
+        sfContainer.style.display = 'none'
+        mv.style.display = 'none'
+        loading.classList.add('hidden')
+        vlBadge.textContent = 'Info'
+        noModel.classList.add('visible')
+      }
+    }
+
+    // Update nav tabs UI imperatively (outside BlokJS since nav is in shell, not #app)
+    function renderNavTabs(sections, activeKey, onSelect) {
+      const container = document.getElementById('nav-tabs-container')
+      container.innerHTML = ''
+      sections.forEach(({ key, title }) => {
+        const btn = document.createElement('button')
+        btn.className = 'nav-tab' + (key === activeKey ? ' active' : '')
+        btn.textContent = title
+        btn.addEventListener('click', () => onSelect(key))
+        container.appendChild(btn)
+      })
+    }
+
+    // Update item button active state after BlokJS re-renders
+    function syncItemActive(activeName) {
+      document.querySelectorAll('.item-btn').forEach(btn => {
+        const isActive = btn.dataset.name === activeName
+        btn.classList.toggle('active', isActive)
+      })
+    }
+
+    // ---- ISS live tracking ----
+    let issInterval = null
+    function startISSTracking(app) {
+      if (issInterval) clearInterval(issInterval)
+      const poll = () => {
+        fetch('https://api.wheretheiss.at/v1/satellites/25544')
+          .then(r => r.json())
+          .then(d => {
+            app.liveISSData = {
+              lat: d.latitude.toFixed(2),
+              lon: d.longitude.toFixed(2),
+              altitude: Math.round(d.altitude),
+              velocity: Math.round(d.velocity).toLocaleString('sr')
+            }
+          })
+          .catch(() => {})
+      }
+      poll()
+      issInterval = setInterval(poll, 5000)
+    }
+    function stopISSTracking() {
+      if (issInterval) { clearInterval(issInterval); issInterval = null }
+    }
+
+    // ---- BlokJS app ----
+    blok.mount('#app', {
+      state: {
+        activeSection: 'stations',
+        activeItemName: '',
+        sections: {},
+        liveISSData: null
+      },
+
+      computed: {
+        currentSection() {
+          return this.sections[this.activeSection] || null
+        },
+        currentItem() {
+          if (!this.currentSection) return null
+          if (this.activeItemName) {
+            const found = this.currentSection.items.find(i => i.name === this.activeItemName)
+            if (found) return found
+          }
+          return this.currentSection.items[0] || null
+        },
+        currentItems() {
+          if (!this.currentSection) return []
+          return this.currentSection.items
+        },
+        navSections() {
+          return Object.entries(this.sections).map(([key, s]) => ({ key, title: s.title }))
+        },
+        currentFacts() {
+          if (!this.currentItem) return []
+          return this.currentItem.facts || []
+        },
+        currentDescription() {
+          if (!this.currentItem) return ''
+          return this.currentItem.description || ''
+        },
+        currentItemLink() {
+          if (!this.currentItem) return ''
+          return this.currentItem.link || ''
+        },
+        liveLatLon() {
+          if (!this.liveISSData) return ''
+          return `${this.liveISSData.lat}° / ${this.liveISSData.lon}°`
+        },
+        liveAltitude() {
+          if (!this.liveISSData) return ''
+          return `${this.liveISSData.altitude} km`
+        },
+        liveVelocity() {
+          if (!this.liveISSData) return ''
+          return `${this.liveISSData.velocity} km/h`
+        }
+      },
+
+      watch: {
+        currentItem(item) {
+          if (!item) return
+          updateViewer(item)
+          setTimeout(() => syncItemActive(item.name), 0)
+          if (item.name === 'ISS') {
+            startISSTracking(this)
+          } else {
+            stopISSTracking()
+            this.liveISSData = null
+          }
+        },
+
+        navSections(sections) {
+          renderNavTabs(sections, this.activeSection, (key) => {
+            this.activeSection = key
+            this.activeItemName = ''
+          })
+        },
+
+        activeSection(key) {
+          renderNavTabs(this.navSections, key, (k) => {
+            this.activeSection = k
+            this.activeItemName = ''
+          })
+          // After re-render, highlight first item
+          setTimeout(() => {
+            const first = document.querySelector('.item-btn')
+            if (first) {
+              document.querySelectorAll('.item-btn').forEach(b => b.classList.remove('active'))
+              first.classList.add('active')
+            }
+          }, 30)
+        }
+      },
+
+      methods: {
+        selectItem(name) {
+          this.activeItemName = name
+        }
+      },
+
+      mount() {
+        // Load data
+        this.sections = window.SECTIONS || {}
+
+        // Set initial active item name
+        const firstSection = this.sections['stations']
+        if (firstSection && firstSection.items.length > 0) {
+          this.activeItemName = firstSection.items[0].name
+        }
+
+        // Initial nav render
+        const sections = Object.entries(this.sections).map(([key, s]) => ({ key, title: s.title }))
+        renderNavTabs(sections, this.activeSection, (key) => {
+          this.activeSection = key
+          this.activeItemName = ''
+        })
+
+        // Initialize viewer with first item
+        const item = this.currentItem
+        if (item) {
+          updateViewer(item)
+          setTimeout(() => syncItemActive(item.name), 50)
+        }
+      },
+
+      view($) {
+        return {
+          div: {
+            style: 'min-height: 100%; display: flex; flex-direction: column;',
+            children: [
+
+              // Object list
+              {
+                div: {
+                  style: 'margin-bottom: 0',
+                  children: [
+                    { div: { class: 'panel-label', text: 'Objekti' } },
+                    {
+                      div: {
+                        class: 'item-list',
+                        children: [
+                          {
+                            each: $.currentItems,
+                            as: 'item',
+                            key: 'name',
+                            children: [
+                              {
+                                button: {
+                                  class: 'item-btn',
+                                  click: 'selectItem(item.name)',
+                                  bind: { 'data-name': $.item.name },
+                                  children: [
+                                    { span: { class: 'item-dot' } },
+                                    {
+                                      span: {
+                                        children: [
+                                          { div: { class: 'item-name', text: $.item.name } },
+                                          { div: { class: 'item-sub', text: $.item.subtitle } }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+
+              { div: { class: 'panel-divider' } },
+
+              // Facts + Description
+              {
+                when: $.currentItem,
+                children: [
+                  {
+                    div: {
+                      children: [
+                        { div: { class: 'panel-label', text: 'Podaci' } },
+                        {
+                          div: {
+                            class: 'facts-grid',
+                            children: [
+                              {
+                                each: $.currentFacts,
+                                as: 'fact',
+                                children: [
+                                  {
+                                    div: {
+                                      class: 'fact-card',
+                                      children: [
+                                        { div: { class: 'fact-label', text: $.fact.label } },
+                                        { div: { class: 'fact-value', text: $.fact.value } }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+
+                  { div: { class: 'panel-divider' } },
+
+                  {
+                    div: {
+                      children: [
+                        { div: { class: 'panel-label', text: 'Opis' } },
+                        { p: { class: 'desc-text', text: $.currentDescription } }
+                      ]
+                    }
+                  }
+                ]
+              },
+
+              {
+                when: $.liveISSData,
+                children: [
+                  { div: { class: 'panel-divider' } },
+                  {
+                    div: {
+                      children: [
+                        {
+                          div: {
+                            class: 'live-section-header',
+                            children: [
+                              { div: { class: 'live-pulse' } },
+                              { div: { class: 'live-label', text: 'Pozicija uzivo' } }
+                            ]
+                          }
+                        },
+                        {
+                          div: {
+                            class: 'facts-grid',
+                            children: [
+                              {
+                                div: {
+                                  class: 'fact-card fact-live',
+                                  children: [
+                                    { div: { class: 'fact-label', text: 'Lat / Lon' } },
+                                    { div: { class: 'fact-value', text: $.liveLatLon } }
+                                  ]
+                                }
+                              },
+                              {
+                                div: {
+                                  class: 'fact-card fact-live',
+                                  children: [
+                                    { div: { class: 'fact-label', text: 'Visina' } },
+                                    { div: { class: 'fact-value', text: $.liveAltitude } }
+                                  ]
+                                }
+                              },
+                              {
+                                div: {
+                                  class: 'fact-card fact-live',
+                                  children: [
+                                    { div: { class: 'fact-label', text: 'Brzina' } },
+                                    { div: { class: 'fact-value', text: $.liveVelocity } }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+
+              // Official link (root level)
+              {
+                when: $.currentItemLink,
+                children: [
+                  {
+                    a: {
+                      class: 'official-link',
+                      bind: { href: $.currentItemLink },
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      children: [
+                        { span: { text: 'Zvanicna stranica' } },
+                        { span: { class: 'official-link-arrow', text: '↗' } }
+                      ]
+                    }
+                  }
+                ]
+              }
+
+            ]
+          }
+        }
+      }
+    })
+  </script>
+</body>
+</html>
