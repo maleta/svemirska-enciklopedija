@@ -1,0 +1,66 @@
+MIT License
+
+Copyright (c) 2026 Aleksandar Maletic
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+## Third-Party Content Attribution
+
+The MIT license above applies to the source code of this project (HTML, CSS,
+JavaScript). The following third-party assets are used under their respective
+licenses:
+
+### 3D Models - NASA 3D Resources (Public Domain)
+
+Models in the `models/` directory are sourced from NASA 3D Resources
+(https://science.nasa.gov/3d-resources/). As works of the United States
+Government, these are not subject to copyright and are in the public domain.
+
+Models included: ISS, JWST, Hubble, Curiosity, Perseverance, Opportunity,
+Ingenuity, Juno, Cassini, Chandra, Kepler, Parker Solar Probe, New Horizons,
+OSIRIS-REx, Voyager 1, Voyager 2, Pioneer 10, MRO, MAVEN, Mars Odyssey.
+
+### 3D Models - Sketchfab (Various CC Licenses)
+
+Some objects use 3D models embedded via the Sketchfab viewer API. Each model
+is provided by its creator under a Creative Commons license as specified on
+the respective Sketchfab model page. Individual model licenses can be verified
+at: https://sketchfab.com/3d-models/{sketchfabId}
+
+Sketchfab models are used under their individual CC licenses which may include:
+- CC BY 4.0 (Attribution)
+- CC BY-SA 4.0 (Attribution-ShareAlike)
+- CC BY-NC 4.0 (Attribution-NonCommercial)
+- CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike)
+
+### ESA Content
+
+ESA images and data are used under ESA's Standard License:
+Creative Commons Attribution-ShareAlike 3.0 IGO (CC BY-SA 3.0 IGO).
+
+### YouTube Videos
+
+Video links point to content on YouTube by NASA, ESA, JAXA, and educational
+creators. Videos are linked, not embedded or redistributed.
+
+### Mission Data
+
+Factual mission data is compiled from publicly available sources including
+NASA, ESA, JAXA, ISRO, CNSA, and Roscosmos official publications.

@@ -109,6 +109,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      flex: 1;
     }
 
     .nav-tab {
@@ -372,13 +373,30 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      border: 1.5px solid currentColor;
       flex-shrink: 0;
-      transition: background 0.16s;
+      transition: background 0.16s, box-shadow 0.16s;
+      border: none;
     }
-    .item-btn.active .item-dot {
-      background: var(--cyan);
-      box-shadow: 0 0 6px var(--cyan);
+    .item-dot[data-status="active"] {
+      background: #22c55e;
+      box-shadow: 0 0 4px rgba(34,197,94,0.4);
+    }
+    .item-dot[data-status="yellow"] {
+      background: #eab308;
+      box-shadow: 0 0 4px rgba(234,179,8,0.4);
+    }
+    .item-dot[data-status="retired"] {
+      background: #6b7280;
+    }
+    .item-btn.active .item-dot[data-status="active"] {
+      box-shadow: 0 0 8px rgba(34,197,94,0.6);
+    }
+    .item-btn.active .item-dot[data-status="yellow"] {
+      box-shadow: 0 0 8px rgba(234,179,8,0.6);
+    }
+    .item-btn.active .item-dot[data-status="retired"] {
+      background: #9ca3af;
+      box-shadow: 0 0 6px rgba(156,163,175,0.3);
     }
     .item-name {
       font-size: 14px;
@@ -390,6 +408,33 @@
       opacity: 0.55;
       margin-top: 2px;
       font-weight: 400;
+    }
+    .group-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .group-tab {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .group-tab:hover {
+      background: rgba(255,255,255,0.04);
+      color: rgba(224,232,240,0.85);
+    }
+    .group-tab.active {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: rgba(0,212,255,0.3);
+      color: var(--cyan);
     }
 
     /* Divider */
@@ -433,6 +478,50 @@
       line-height: 1.3;
     }
 
+    /* Status badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 12px;
+    }
+    .status-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-badge[data-status="active"] {
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.25);
+      color: #86efac;
+    }
+    .status-badge[data-status="active"] .status-badge-dot {
+      background: #22c55e;
+      animation: livepulse 1.4s ease-in-out infinite;
+    }
+    .status-badge[data-status="yellow"] {
+      background: rgba(234,179,8,0.1);
+      border: 1px solid rgba(234,179,8,0.25);
+      color: #fde047;
+    }
+    .status-badge[data-status="yellow"] .status-badge-dot {
+      background: #eab308;
+    }
+    .status-badge[data-status="retired"] {
+      background: rgba(107,114,128,0.1);
+      border: 1px solid rgba(107,114,128,0.25);
+      color: #9ca3af;
+    }
+    .status-badge[data-status="retired"] .status-badge-dot {
+      background: #6b7280;
+    }
+
     /* Description */
     .desc-text {
       font-size: 13.5px;
@@ -466,6 +555,154 @@
     .official-link-arrow {
       font-size: 14px;
       line-height: 1;
+    }
+
+    /* Capabilities */
+    .capabilities-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .capability-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid transparent;
+      transition: border-color 0.16s;
+    }
+    .capability-item:hover {
+      border-color: var(--border);
+    }
+    .capability-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--cyan);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .capability-text {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: rgba(224,232,240,0.75);
+    }
+
+    /* Sources page */
+    .sources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .source-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.18s;
+    }
+    .source-card:hover {
+      border-color: var(--border-hover);
+      background: rgba(0,212,255,0.04);
+    }
+    .source-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+    .source-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .source-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+    .source-desc {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .source-category {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: rgba(124,58,237,0.15);
+      color: #a78bfa;
+      margin-top: 6px;
+    }
+
+    /* Video resources */
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .video-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.18s;
+    }
+    .video-link:hover {
+      border-color: rgba(255, 0, 0, 0.35);
+      background: rgba(255, 0, 0, 0.05);
+    }
+    .video-play-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: rgba(255, 0, 0, 0.15);
+      border: 1px solid rgba(255, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      color: #f87171;
+    }
+    .video-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .video-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .video-channel {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     /* ISS live data */
@@ -503,6 +740,14 @@
     }
     .fact-card.fact-live .fact-value {
       color: #86efac;
+    }
+
+    /* ISS Globe */
+    #iss-globe {
+      width: 220px;
+      height: 220px;
+      margin: 4px auto 10px;
+      display: block;
     }
 
     /* No-model placeholder */
@@ -550,12 +795,119 @@
       color: var(--cyan);
     }
 
-    /* Responsive */
-    @media (max-width: 860px) {
+    /* Responsive - Large tablet (< 1024px) */
+    @media (max-width: 1024px) {
+      #viewer-area { flex: 0 0 50%; }
+      #app { flex: 0 0 50%; }
+      #viewer-label .vl-name { font-size: 26px; }
+    }
+
+    /* Responsive - Tablet (< 768px) */
+    @media (max-width: 768px) {
       #content { flex-direction: column; }
-      #viewer-area { flex: 0 0 38vh; }
+      #viewer-area {
+        flex: 0 0 35vh;
+        min-height: 250px;
+      }
       #viewer-area::after { display: none; }
-      #app { flex: 1; }
+      #app {
+        flex: 1;
+        overflow-y: auto;
+      }
+      #viewer-label { bottom: 16px; left: 20px; }
+      #viewer-label .vl-name { font-size: 22px; }
+      #viewer-label .vl-subtitle { font-size: 11px; }
+      .facts-grid { grid-template-columns: 1fr 1fr; gap: 5px; }
+      nav#main-nav { padding: 0 12px; gap: 4px; }
+      .nav-logo { margin-right: 8px; }
+      .nav-logo-text { font-size: 12px; }
+      .nav-tab { padding: 6px 10px; font-size: 12px; }
+      #iss-globe { width: 180px; height: 180px; }
+    }
+
+    /* Responsive - Mobile (< 480px) */
+    @media (max-width: 480px) {
+      :root { --nav-h: 50px; }
+      nav#main-nav {
+        padding: 0 8px;
+        gap: 3px;
+      }
+      .nav-logo-icon { width: 28px; height: 28px; font-size: 15px; }
+      .nav-logo-text { display: none; }
+      .nav-sep { margin: 0 3px; height: 20px; }
+      .nav-tab { padding: 5px 8px; font-size: 11px; }
+      #viewer-area {
+        flex: 0 0 28vh;
+        min-height: 200px;
+      }
+      #viewer-label { bottom: 10px; left: 14px; }
+      #viewer-label .vl-name { font-size: 18px; }
+      #viewer-label .vl-badge { font-size: 8px; padding: 2px 7px 2px 5px; }
+      #app { padding: 14px 12px; }
+      .panel-label { font-size: 9px; letter-spacing: 1.5px; }
+      .facts-grid { grid-template-columns: 1fr; gap: 4px; }
+      .fact-card { padding: 9px 11px; }
+      .fact-label { font-size: 8px; }
+      .fact-value { font-size: 12px; }
+      .desc-text { font-size: 12.5px; line-height: 1.7; }
+      .item-btn { padding: 8px 10px; gap: 9px; }
+      .item-name { font-size: 13px; }
+      .item-sub { font-size: 10px; }
+      .status-badge { font-size: 10px; padding: 4px 9px; }
+      .capability-text { font-size: 11.5px; }
+      .video-link { padding: 8px 10px; gap: 8px; }
+      .video-play-icon { width: 26px; height: 26px; font-size: 11px; }
+      .video-title { font-size: 11.5px; }
+      .official-link { font-size: 11px; padding: 8px 13px; }
+      .source-card { padding: 10px 12px; gap: 10px; }
+      .source-icon { width: 28px; height: 28px; font-size: 12px; }
+      .source-name { font-size: 12px; }
+      .source-desc { font-size: 10.5px; }
+      #iss-globe { width: 150px; height: 150px; }
+      .panel-divider { margin: 14px 0; }
+      #credits-overlay { font-size: 8px; }
+    }
+
+    /* Scale comparison overlay */
+    #scale-overlay {
+      position: absolute;
+      bottom: 60px;
+      right: 20px;
+      z-index: 7;
+      background: rgba(5, 10, 19, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px 12px;
+      pointer-events: none;
+      display: none;
+      transition: opacity 0.3s ease;
+    }
+    .scale-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .scale-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 8px;
+    }
+    .scale-scene {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      justify-content: center;
+    }
+    @media (max-width: 768px) {
+      #scale-overlay { bottom: 50px; right: 14px; padding: 8px 10px 10px; }
+    }
+    @media (max-width: 480px) {
+      #scale-overlay { bottom: 44px; right: 10px; padding: 6px 8px 8px; }
+      .scale-title { font-size: 8px; }
     }
   </style>
 </head>
@@ -608,6 +960,11 @@
           <div class="vl-name" id="vl-name"></div>
           <div class="vl-subtitle" id="vl-subtitle"></div>
         </div>
+        <div id="scale-overlay">
+          <div class="scale-title">VELICINA</div>
+          <div class="scale-divider"></div>
+          <div class="scale-scene"></div>
+        </div>
       </div>
 
       <!-- Info panel managed by BlokJS -->
@@ -617,9 +974,12 @@
 
   <script src="sections/stations.js"></script>
   <script src="sections/telescopes.js"></script>
-  <script src="sections/rovers.js"></script>
-  <script src="sections/probes.js"></script>
-  <script src="sections/interstellar.js"></script>
+  <script src="sections/mars.js"></script>
+  <script src="sections/moon.js"></script>
+  <script src="sections/planets.js"></script>
+  <script src="sections/small-bodies.js"></script>
+  <script src="sections/pioneers.js"></script>
+  <script src="sections/izvori.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/@maleta/blokjs/dist/blokjs.min.js"></script>
 
@@ -712,6 +1072,179 @@
         vlBadge.textContent = 'Info'
         noModel.classList.add('visible')
       }
+      updateScaleOverlay(item)
+    }
+
+    // ---- Scale comparison ----
+    function updateScaleOverlay(item) {
+      const overlay = document.getElementById('scale-overlay')
+      const scene = overlay.querySelector('.scale-scene')
+
+      if (!item || !item.scaleH) {
+        overlay.style.display = 'none'
+        return
+      }
+
+      overlay.style.display = 'block'
+      const objH = item.scaleH
+      const objW = item.scaleW || objH * 0.6
+      const maxPx = window.innerWidth <= 480 ? 55 : window.innerWidth <= 768 ? 70 : 85
+      const maxWPx = window.innerWidth <= 480 ? 80 : 110
+      const scaleByH = maxPx / objH
+      const scaleByW = maxWPx / objW
+      const scale = Math.min(scaleByH, scaleByW)
+
+      const oHPx = Math.max(4, objH * scale)
+      const oWPx = Math.max(10, objW * scale)
+
+      const fmtM = v => v < 1 ? `${Math.round(v * 100)}cm` : `${v}m`
+      const pad = 6
+      const hasW = !!item.scaleW
+      const totalH = oHPx + (hasW ? 40 : 14)
+      const totalW = pad + oWPx + 32
+      const baseline = totalH - (hasW ? 26 : 4)
+
+      let svg = `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" xmlns="http://www.w3.org/2000/svg" style="display:block">`
+
+      // Object silhouette
+      const ox = pad
+      const oy = baseline - oHPx
+      const f = 'rgba(0,212,255,0.15)'
+      const s = 'rgba(0,212,255,0.6)'
+      const sw = 0.8
+
+      const shapeMap = {
+        'ISS': 'station', 'Tiangong': 'station', 'Mir': 'station',
+        'Perseverance': 'rover', 'Curiosity': 'rover', 'Opportunity': 'rover',
+        'Ingenuity': 'heli',
+        'Voyager 1': 'dish', 'Voyager 2': 'dish', 'Pioneer 10': 'dish',
+        'Cassini': 'dish', 'New Horizons': 'dish',
+        'BepiColombo': 'panel', 'JUICE': 'panel', 'Hera': 'panel', 'Hayabusa2': 'panel',
+        'DART': 'panel', 'Chang\'e 5': 'lander', 'Chang\'e 6': 'lander',
+        'Rosetta': 'panel', 'Stardust': 'panel',
+        'Habl': 'tube', 'Candra': 'tube', 'Kepler': 'tube',
+        'TESS': 'panel', 'Euklid': 'box', 'Fermi': 'box', 'XMM-Njutn': 'panel',
+        'IXPE': 'panel', 'XRISM': 'panel', 'SPHEREx': 'box', 'Ajnstajn Proba': 'panel', 'AstroSat': 'box',
+        'Spitzer': 'tube', 'Plank': 'box', 'WISE / NEOWISE': 'tube', 'SOHO': 'panel',
+        'STEREO': 'panel', 'Ulises': 'dish', 'Spektr-RG': 'panel', 'Kompton (CGRO)': 'panel', 'Hersel': 'tube',
+        'Chandrayaan-3': 'lander',
+        'Mars Reconnaissance Orbiter': 'panel', 'MAVEN': 'panel', 'Mars Odyssey': 'panel',
+        'Mars Express': 'panel', 'Tianwen-1': 'panel', 'Europa Clipper': 'panel',
+        'Lunar Reconnaissance Orbiter': 'panel', 'Solar Orbiter': 'panel',
+        'Lucy': 'panel', 'Psyche': 'panel', 'Juno': 'panel',
+        'OSIRIS-REx': 'panel', 'Parker Solar Probe': 'panel',
+        'Dzejms Veb': 'panel', 'Gaia': 'panel',
+        'Pioneer 11': 'dish', 'Sputnik 1': 'box', 'Explorer 1': 'tube',
+        'Helios 1': 'box', 'Helios 2': 'box', 'Beresheet': 'lander', 'CAPSTONE': 'box',
+        'Venera 13': 'lander', 'Venera 7': 'lander',
+        // Paket 4 - legendarne sonde
+        'Galileo': 'panel', 'Magellan': 'dish', 'MESSENGER': 'panel',
+        'Deep Impact': 'panel', 'NEAR Shoemaker': 'panel', 'Genesis': 'panel',
+        'Giotto': 'box', 'Mariner 10': 'panel', 'Mariner 4': 'panel',
+        // Paket 5 - Mars povsina
+        'InSight': 'lander', 'Phoenix': 'lander', 'Viking 1': 'lander', 'Viking 2': 'lander',
+        'Spirit': 'rover', 'Sojourner': 'rover', 'Zhurong': 'rover',
+        'Mars Pathfinder': 'lander', 'Mars Global Surveyor': 'panel',
+        // Paket 6 - lunarne misije
+        'Chang\'e 4': 'lander', 'SLIM': 'lander', 'Odysseus (IM-1)': 'lander',
+        'Blue Ghost': 'lander', 'Luna 9': 'lander', 'Luna 16': 'lander',
+        'Yutu-2': 'rover', 'Lunokhod 1': 'rover', 'Lunokhod 2': 'rover',
+        // Paket 7 - planetarni orbiteri
+        'Akatsuki': 'box', 'Dawn': 'panel', 'Danuri (KPLO)': 'panel',
+        'Aditya-L1': 'panel', 'Mangalyaan (MOM)': 'panel', 'ExoMars TGO': 'panel',
+        'LADEE': 'box', 'Kaguya (SELENE)': 'box', 'Chandrayaan-1': 'box',
+        // Paket 9 - dodatni orbiteri
+        'Clementine': 'box', 'Lunar Prospector': 'box', 'GRAIL': 'box',
+        'Luna 2': 'box', 'Mariner 9': 'panel', 'Mars Climate Orbiter': 'panel',
+        'Phobos 2': 'panel', 'Nozomi': 'panel', 'Sakigake': 'box',
+        // Paket 10 - buducnost
+        'Peregrine Mission One': 'lander', 'VIPER': 'rover',
+        'Nancy Grace Roman': 'panel', 'Dragonfly': 'heli',
+        'VERITAS': 'panel', 'DAVINCI': 'lander', 'Comet Interceptor': 'panel',
+        'Tianwen-2': 'panel', 'MMX': 'panel'
+      }
+      const shape = shapeMap[item.name] || 'panel'
+
+      if (shape === 'panel') {
+        const bw = oWPx * 0.25, bh = oHPx * 0.7
+        const bx = ox + (oWPx - bw) / 2, by = oy + (oHPx - bh) / 2
+        const ph = oHPx * 0.4, py = oy + (oHPx - ph) / 2
+        svg += `<rect x="${ox}" y="${py}" width="${(oWPx - bw) / 2 - 2}" height="${ph}" rx="1" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<rect x="${bx + bw + 2}" y="${py}" width="${(oWPx - bw) / 2 - 2}" height="${ph}" rx="1" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="2" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<line x1="${bx}" y1="${oy + oHPx / 2}" x2="${ox}" y2="${oy + oHPx / 2}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<line x1="${bx + bw}" y1="${oy + oHPx / 2}" x2="${ox + oWPx}" y2="${oy + oHPx / 2}" stroke="${s}" stroke-width="${sw}"/>`
+      } else if (shape === 'rover') {
+        const wh = oHPx * 0.18, wr = wh
+        const bodyH = oHPx * 0.35, bodyY = baseline - bodyH - wh
+        const mastH = oHPx * 0.45, mastW = oWPx * 0.04
+        svg += `<rect x="${ox}" y="${bodyY}" width="${oWPx}" height="${bodyH}" rx="2" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<circle cx="${ox + oWPx * 0.2}" cy="${baseline - wr}" r="${wr}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<circle cx="${ox + oWPx * 0.8}" cy="${baseline - wr}" r="${wr}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<rect x="${ox + oWPx * 0.7}" y="${bodyY - mastH}" width="${mastW}" height="${mastH}" fill="${s}"/>`
+        svg += `<rect x="${ox + oWPx * 0.65}" y="${bodyY - mastH}" width="${oWPx * 0.14}" height="${oHPx * 0.1}" rx="1" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+      } else if (shape === 'tube') {
+        svg += `<rect x="${ox}" y="${oy}" width="${oWPx}" height="${oHPx}" rx="${Math.min(oWPx, oHPx) * 0.15}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<line x1="${ox + oWPx * 0.15}" y1="${oy}" x2="${ox + oWPx * 0.15}" y2="${oy + oHPx}" stroke="${s}" stroke-width="${sw * 0.6}" opacity="0.5"/>`
+        svg += `<line x1="${ox + oWPx * 0.85}" y1="${oy}" x2="${ox + oWPx * 0.85}" y2="${oy + oHPx}" stroke="${s}" stroke-width="${sw * 0.6}" opacity="0.5"/>`
+      } else if (shape === 'station') {
+        const trussH = oHPx * 0.06, trussY = oy + oHPx * 0.45
+        svg += `<rect x="${ox}" y="${trussY}" width="${oWPx}" height="${trussH}" fill="${s}" opacity="0.6"/>`
+        const ph = oHPx * 0.55, pw = oWPx * 0.12
+        for (let i = 0; i < 4; i++) {
+          const px = ox + oWPx * (0.08 + i * 0.25)
+          svg += `<rect x="${px}" y="${trussY - ph / 2 + trussH / 2}" width="${pw}" height="${ph}" rx="1" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        }
+        const mw = oWPx * 0.14, mh = oHPx * 0.3
+        svg += `<rect x="${ox + (oWPx - mw) / 2}" y="${trussY + trussH}" width="${mw}" height="${mh}" rx="2" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<rect x="${ox + (oWPx - mw * 2.5) / 2}" y="${trussY + trussH + mh * 0.2}" width="${mw * 2.5}" height="${mh * 0.5}" rx="2" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+      } else if (shape === 'dish') {
+        const dr = oWPx * 0.45, dcx = ox + oWPx / 2, dcy = oy + oHPx * 0.3
+        svg += `<path d="M${dcx - dr},${dcy} Q${dcx},${dcy - dr * 0.7} ${dcx + dr},${dcy}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<line x1="${dcx}" y1="${dcy}" x2="${dcx}" y2="${baseline}" stroke="${s}" stroke-width="${sw * 1.2}"/>`
+        svg += `<rect x="${dcx - oWPx * 0.12}" y="${baseline - oHPx * 0.2}" width="${oWPx * 0.24}" height="${oHPx * 0.2}" rx="1" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+      } else if (shape === 'lander') {
+        const bw = oWPx * 0.6, bh = oHPx * 0.45
+        const bx = ox + (oWPx - bw) / 2, by = oy + oHPx * 0.1
+        svg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="2" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        const legSpread = oWPx * 0.45, legTop = by + bh
+        svg += `<line x1="${bx + bw * 0.2}" y1="${legTop}" x2="${ox + (oWPx - legSpread * 2) / 2}" y2="${baseline}" stroke="${s}" stroke-width="${sw * 1.2}"/>`
+        svg += `<line x1="${bx + bw * 0.8}" y1="${legTop}" x2="${ox + (oWPx + legSpread * 2) / 2}" y2="${baseline}" stroke="${s}" stroke-width="${sw * 1.2}"/>`
+        svg += `<line x1="${ox + (oWPx - legSpread * 2) / 2 - oWPx * 0.06}" y1="${baseline}" x2="${ox + (oWPx - legSpread * 2) / 2 + oWPx * 0.06}" y2="${baseline}" stroke="${s}" stroke-width="${sw * 1.5}"/>`
+        svg += `<line x1="${ox + (oWPx + legSpread * 2) / 2 - oWPx * 0.06}" y1="${baseline}" x2="${ox + (oWPx + legSpread * 2) / 2 + oWPx * 0.06}" y2="${baseline}" stroke="${s}" stroke-width="${sw * 1.5}"/>`
+        const panelW = oWPx * 0.25, panelH = oHPx * 0.2
+        svg += `<rect x="${bx - panelW - 2}" y="${by + bh * 0.3}" width="${panelW}" height="${panelH}" rx="1" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<rect x="${bx + bw + 2}" y="${by + bh * 0.3}" width="${panelW}" height="${panelH}" rx="1" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+      } else if (shape === 'heli') {
+        const rotorY = oy + 2, rotorW = oWPx * 0.9
+        svg += `<line x1="${ox + (oWPx - rotorW) / 2}" y1="${rotorY}" x2="${ox + (oWPx + rotorW) / 2}" y2="${rotorY}" stroke="${s}" stroke-width="${sw * 1.5}"/>`
+        svg += `<line x1="${ox + oWPx / 2}" y1="${rotorY}" x2="${ox + oWPx / 2}" y2="${oy + oHPx * 0.4}" stroke="${s}" stroke-width="${sw}"/>`
+        const bw = oWPx * 0.35, bh = oHPx * 0.3
+        svg += `<rect x="${ox + (oWPx - bw) / 2}" y="${oy + oHPx * 0.4}" width="${bw}" height="${bh}" rx="2" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<line x1="${ox + oWPx * 0.35}" y1="${oy + oHPx * 0.7}" x2="${ox + oWPx * 0.2}" y2="${baseline}" stroke="${s}" stroke-width="${sw}"/>`
+        svg += `<line x1="${ox + oWPx * 0.65}" y1="${oy + oHPx * 0.7}" x2="${ox + oWPx * 0.8}" y2="${baseline}" stroke="${s}" stroke-width="${sw}"/>`
+      } else {
+        svg += `<rect x="${ox}" y="${oy}" width="${oWPx}" height="${oHPx}" rx="3" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`
+      }
+
+      // Height label (right side with bracket)
+      const hLabelX = ox + oWPx + 4
+      svg += `<line x1="${hLabelX}" y1="${oy}" x2="${hLabelX}" y2="${baseline}" stroke="rgba(0,212,255,0.3)" stroke-width="0.7"/>`
+      svg += `<line x1="${hLabelX - 2}" y1="${oy}" x2="${hLabelX + 2}" y2="${oy}" stroke="rgba(0,212,255,0.3)" stroke-width="0.7"/>`
+      svg += `<line x1="${hLabelX - 2}" y1="${baseline}" x2="${hLabelX + 2}" y2="${baseline}" stroke="rgba(0,212,255,0.3)" stroke-width="0.7"/>`
+      svg += `<text x="${hLabelX + 3}" y="${oy + oHPx / 2 + 3}" fill="rgba(0,212,255,0.8)" font-size="8" font-family="Inter,system-ui" font-weight="600">${fmtM(objH)}</text>`
+
+      // Width label (bottom with bracket)
+      if (item.scaleW) {
+        const wLabelY = baseline + 10
+        svg += `<line x1="${ox}" y1="${wLabelY}" x2="${ox + oWPx}" y2="${wLabelY}" stroke="rgba(0,212,255,0.3)" stroke-width="0.7"/>`
+        svg += `<line x1="${ox}" y1="${wLabelY - 2}" x2="${ox}" y2="${wLabelY + 2}" stroke="rgba(0,212,255,0.3)" stroke-width="0.7"/>`
+        svg += `<line x1="${ox + oWPx}" y1="${wLabelY - 2}" x2="${ox + oWPx}" y2="${wLabelY + 2}" stroke="rgba(0,212,255,0.3)" stroke-width="0.7"/>`
+        svg += `<text x="${ox + oWPx / 2}" y="${wLabelY + 11}" text-anchor="middle" fill="rgba(0,212,255,0.8)" font-size="8" font-family="Inter,system-ui" font-weight="600">${fmtM(objW)}</text>`
+      }
+
+      svg += '</svg>'
+      scene.innerHTML = svg
     }
 
     // Update nav tabs UI imperatively (outside BlokJS since nav is in shell, not #app)
@@ -719,6 +1252,11 @@
       const container = document.getElementById('nav-tabs-container')
       container.innerHTML = ''
       sections.forEach(({ key, title }) => {
+        if (key === 'izvori') {
+          const spacer = document.createElement('div')
+          spacer.style.flexGrow = '1'
+          container.appendChild(spacer)
+        }
         const btn = document.createElement('button')
         btn.className = 'nav-tab' + (key === activeKey ? ' active' : '')
         btn.textContent = title
@@ -726,6 +1264,197 @@
         container.appendChild(btn)
       })
     }
+
+    // ---- ISS Globe ----
+    let globeLand = null
+    // Load world coastlines from CDN (110m resolution TopoJSON ~99KB)
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json')
+      .then(r => r.json())
+      .then(topo => {
+        // Minimal TopoJSON decode
+        const { scale, translate } = topo.transform
+        const arcs = topo.arcs.map(arc => {
+          let x = 0, y = 0
+          return arc.map(([dx, dy]) => {
+            x += dx; y += dy
+            return [x * scale[0] + translate[0], y * scale[1] + translate[1]]
+          })
+        })
+        function decodeRing(indices) {
+          const coords = []
+          for (const idx of indices) {
+            const arc = idx < 0 ? [...arcs[~idx]].reverse() : arcs[idx]
+            for (let i = coords.length ? 1 : 0; i < arc.length; i++) coords.push(arc[i])
+          }
+          return coords
+        }
+        const geom = topo.objects.land.geometries[0]
+        globeLand = []
+        for (const poly of geom.arcs) {
+          for (const ring of poly) {
+            globeLand.push(decodeRing(ring))
+          }
+        }
+      })
+      .catch(() => {})
+
+    function drawGlobe(canvas, lat, lon) {
+      if (!canvas || !globeLand) return
+      const ctx = canvas.getContext('2d')
+      const dpr = window.devicePixelRatio || 1
+      const w = canvas.width = canvas.offsetWidth * dpr
+      const h = canvas.height = canvas.offsetHeight * dpr
+      const cx = w / 2, cy = h / 2
+      const R = Math.min(cx, cy) - 4
+
+      ctx.clearRect(0, 0, w, h)
+
+      // Earth sphere
+      const grad = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.05, cx, cy, R)
+      grad.addColorStop(0, '#0d1f3c')
+      grad.addColorStop(0.7, '#081428')
+      grad.addColorStop(1, '#040a14')
+      ctx.beginPath()
+      ctx.arc(cx, cy, R, 0, Math.PI * 2)
+      ctx.fillStyle = grad
+      ctx.fill()
+
+      // Atmosphere glow
+      const atmo = ctx.createRadialGradient(cx, cy, R * 0.95, cx, cy, R * 1.08)
+      atmo.addColorStop(0, 'rgba(0,212,255,0.08)')
+      atmo.addColorStop(1, 'rgba(0,212,255,0)')
+      ctx.beginPath()
+      ctx.arc(cx, cy, R * 1.08, 0, Math.PI * 2)
+      ctx.fillStyle = atmo
+      ctx.fill()
+
+      const cLat = lat * Math.PI / 180
+      const cLon = lon * Math.PI / 180
+
+      function project(pLon, pLat) {
+        const la = pLat * Math.PI / 180
+        const lo = pLon * Math.PI / 180
+        const dLon = lo - cLon
+        const cosC = Math.sin(cLat) * Math.sin(la) + Math.cos(cLat) * Math.cos(la) * Math.cos(dLon)
+        if (cosC < 0) return null
+        const x = R * Math.cos(la) * Math.sin(dLon)
+        const y = R * (Math.cos(cLat) * Math.sin(la) - Math.sin(cLat) * Math.cos(la) * Math.cos(dLon))
+        return [cx + x, cy - y]
+      }
+
+      // Grid lines (subtle)
+      ctx.strokeStyle = 'rgba(0,212,255,0.06)'
+      ctx.lineWidth = 0.5 * dpr
+      for (let gLat = -60; gLat <= 60; gLat += 30) {
+        ctx.beginPath()
+        let on = false
+        for (let gLon = -180; gLon <= 180; gLon += 4) {
+          const p = project(gLon, gLat)
+          if (p) { on ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); on = true }
+          else on = false
+        }
+        ctx.stroke()
+      }
+      for (let gLon = -150; gLon <= 180; gLon += 30) {
+        ctx.beginPath()
+        let on = false
+        for (let gLat = -90; gLat <= 90; gLat += 4) {
+          const p = project(gLon, gLat)
+          if (p) { on ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); on = true }
+          else on = false
+        }
+        ctx.stroke()
+      }
+
+      // Continents - clip to globe circle
+      ctx.save()
+      ctx.beginPath()
+      ctx.arc(cx, cy, R - 0.5, 0, Math.PI * 2)
+      ctx.clip()
+
+      ctx.strokeStyle = 'rgba(0,212,255,0.55)'
+      ctx.fillStyle = 'rgba(0,180,220,0.15)'
+      ctx.lineWidth = 1 * dpr
+      for (const ring of globeLand) {
+        // Separate visible segments, don't connect across back hemisphere
+        const segments = []
+        let seg = []
+        for (const [lon2, lat2] of ring) {
+          const la = lat2 * Math.PI / 180
+          const lo = lon2 * Math.PI / 180
+          const dL = lo - cLon
+          const cosC = Math.sin(cLat) * Math.sin(la) + Math.cos(cLat) * Math.cos(la) * Math.cos(dL)
+          if (cosC > -0.02) {
+            const x = R * Math.cos(la) * Math.sin(dL)
+            const y = R * (Math.cos(cLat) * Math.sin(la) - Math.sin(cLat) * Math.cos(la) * Math.cos(dL))
+            // Clamp to globe edge
+            const dist = Math.sqrt(x * x + y * y)
+            const scale = dist > R ? R / dist : 1
+            seg.push([cx + x * scale, cy - y * scale])
+          } else {
+            if (seg.length > 1) segments.push(seg)
+            seg = []
+          }
+        }
+        if (seg.length > 1) segments.push(seg)
+        // If ring is fully visible, merge first and last segment
+        if (segments.length > 1) {
+          const first = segments[0], last = segments[segments.length - 1]
+          const r0 = ring[0], rN = ring[ring.length - 1]
+          if (Math.abs(r0[0] - rN[0]) < 0.01 && Math.abs(r0[1] - rN[1]) < 0.01) {
+            segments[0] = [...last, ...first]
+            segments.pop()
+          }
+        }
+        for (const s of segments) {
+          ctx.beginPath()
+          ctx.moveTo(s[0][0], s[0][1])
+          for (let i = 1; i < s.length; i++) ctx.lineTo(s[i][0], s[i][1])
+          ctx.stroke()
+        }
+        // Fill only fully-visible rings
+        if (segments.length === 1 && segments[0].length === ring.length) {
+          ctx.beginPath()
+          ctx.moveTo(segments[0][0][0], segments[0][0][1])
+          for (let i = 1; i < segments[0].length; i++) ctx.lineTo(segments[0][i][0], segments[0][i][1])
+          ctx.closePath()
+          ctx.fill()
+        }
+      }
+      ctx.restore()
+
+      // Edge highlight
+      ctx.beginPath()
+      ctx.arc(cx, cy, R, 0, Math.PI * 2)
+      ctx.strokeStyle = 'rgba(0,212,255,0.15)'
+      ctx.lineWidth = 1.5 * dpr
+      ctx.stroke()
+
+      // ISS position
+      const iss = project(lon, lat)
+      if (iss) {
+        // Outer glow
+        ctx.beginPath()
+        ctx.arc(iss[0], iss[1], 12 * dpr, 0, Math.PI * 2)
+        ctx.fillStyle = 'rgba(34,197,94,0.1)'
+        ctx.fill()
+        // Mid ring
+        ctx.beginPath()
+        ctx.arc(iss[0], iss[1], 6 * dpr, 0, Math.PI * 2)
+        ctx.fillStyle = 'rgba(34,197,94,0.3)'
+        ctx.fill()
+        // Core dot
+        ctx.beginPath()
+        ctx.arc(iss[0], iss[1], 3 * dpr, 0, Math.PI * 2)
+        ctx.fillStyle = '#22c55e'
+        ctx.shadowColor = '#22c55e'
+        ctx.shadowBlur = 14 * dpr
+        ctx.fill()
+        ctx.shadowBlur = 0
+      }
+    }
+
+    function stopGlobe() {}
 
     // Update item button active state after BlokJS re-renders
     function syncItemActive(activeName) {
@@ -759,37 +1488,92 @@
       if (issInterval) { clearInterval(issInterval); issInterval = null }
     }
 
-    // ---- BlokJS app ----
-    blok.mount('#app', {
+    // ---- Route slug mappings ----
+    const SLUG_TO_KEY = { 'stanice': 'stations', 'teleskopi': 'telescopes', 'mars': 'mars', 'mesec': 'moon', 'planete': 'planets', 'mala-tela': 'smallbodies', 'pioniri': 'pioneers', 'izvori': 'izvori', 'roveri': 'mars', 'sonde': 'planets', 'duboki-svemir': 'pioneers', 'orbiteri': 'moon' }
+    const KEY_TO_SLUG = { 'stations': 'stanice', 'telescopes': 'teleskopi', 'mars': 'mars', 'moon': 'mesec', 'planets': 'planete', 'smallbodies': 'mala-tela', 'pioneers': 'pioniri', 'izvori': 'izvori' }
+
+    // ---- Shared store ----
+    blok.store('app', {
       state: {
-        activeSection: 'stations',
-        activeItemName: '',
-        sections: {},
+        sections: window.SECTIONS || {},
         liveISSData: null
       },
-
       computed: {
+        navSections() {
+          const order = ['stations', 'telescopes', 'mars', 'moon', 'planets', 'smallbodies', 'pioneers', 'izvori']
+          return Object.entries(this.sections)
+            .map(([key, s]) => ({ key, title: s.title }))
+            .sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key))
+        }
+      }
+    })
+
+    // ---- SectionView component ----
+    blok.component('SectionView', {
+      state: {
+        activeGroup: null
+      },
+      computed: {
+        sectionKey() {
+          const slug = this.route.params.section
+          return SLUG_TO_KEY[slug] || 'stations'
+        },
         currentSection() {
-          return this.sections[this.activeSection] || null
+          return this.store.app.sections[this.sectionKey] || null
         },
         currentItem() {
           if (!this.currentSection) return null
-          if (this.activeItemName) {
-            const found = this.currentSection.items.find(i => i.name === this.activeItemName)
+          const items = this.currentSection.items
+          if (!items) return null
+          const itemParam = this.route.params.item
+          if (itemParam) {
+            const decoded = decodeURIComponent(itemParam)
+            const found = items.find(i => i.name === decoded)
             if (found) return found
           }
-          return this.currentSection.items[0] || null
+          return items[0] || null
         },
         currentItems() {
           if (!this.currentSection) return []
-          return this.currentSection.items
+          return (this.currentSection.items || []).slice().sort((a, b) => (b.year || 0) - (a.year || 0))
         },
-        navSections() {
-          return Object.entries(this.sections).map(([key, s]) => ({ key, title: s.title }))
+        availableGroups() {
+          if (!this.currentSection) return []
+          const items = this.currentSection.items || []
+          const seen = new Set()
+          const groups = []
+          for (const item of items) {
+            if (item.group && !seen.has(item.group)) {
+              seen.add(item.group)
+              groups.push(item.group)
+            }
+          }
+          return groups
+        },
+        filteredItems() {
+          const items = this.currentItems
+          if (!this.activeGroup) return items
+          return items.filter(i => i.group === this.activeGroup)
+        },
+        isSourcesSection() {
+          if (!this.currentSection) return false
+          return this.currentSection.type === 'sources'
+        },
+        currentSources() {
+          if (!this.currentSection) return []
+          return this.currentSection.sources || []
         },
         currentFacts() {
           if (!this.currentItem) return []
           return this.currentItem.facts || []
+        },
+        currentStatus() {
+          if (!this.currentItem) return ''
+          return this.currentItem.status || ''
+        },
+        currentStatusText() {
+          const map = { active: 'Aktivan', yellow: 'Ogranicen rad', retired: 'Zavrsena misija' }
+          return map[this.currentStatus] || ''
         },
         currentDescription() {
           if (!this.currentItem) return ''
@@ -799,45 +1583,89 @@
           if (!this.currentItem) return ''
           return this.currentItem.link || ''
         },
+        currentVideos() {
+          if (!this.currentItem) return []
+          return this.currentItem.videos || []
+        },
+        currentCapabilities() {
+          if (!this.currentItem) return []
+          return this.currentItem.capabilities || []
+        },
         liveLatLon() {
-          if (!this.liveISSData) return ''
-          return `${this.liveISSData.lat}° / ${this.liveISSData.lon}°`
+          if (!this.store.app.liveISSData) return ''
+          return `${this.store.app.liveISSData.lat}\u00b0 / ${this.store.app.liveISSData.lon}\u00b0`
         },
         liveAltitude() {
-          if (!this.liveISSData) return ''
-          return `${this.liveISSData.altitude} km`
+          if (!this.store.app.liveISSData) return ''
+          return `${this.store.app.liveISSData.altitude} km`
         },
         liveVelocity() {
-          if (!this.liveISSData) return ''
-          return `${this.liveISSData.velocity} km/h`
+          if (!this.store.app.liveISSData) return ''
+          return `${this.store.app.liveISSData.velocity} km/h`
+        },
+        hasLiveISSData() {
+          return this.store.app.liveISSData !== null
+        },
+        liveISSData() {
+          return this.store.app.liveISSData
         }
       },
 
       watch: {
         currentItem(item) {
+          if (this.isSourcesSection) {
+            updateViewer(null)
+            stopISSTracking()
+            this.store.app.liveISSData = null
+            return
+          }
           if (!item) return
           updateViewer(item)
           setTimeout(() => syncItemActive(item.name), 0)
           if (item.name === 'ISS') {
-            startISSTracking(this)
+            startISSTracking(this.store.app)
           } else {
             stopISSTracking()
-            this.liveISSData = null
+            stopGlobe()
+            this.store.app.liveISSData = null
           }
         },
 
-        navSections(sections) {
-          renderNavTabs(sections, this.activeSection, (key) => {
-            this.activeSection = key
-            this.activeItemName = ''
-          })
+        liveISSData(data) {
+          if (!data) { stopGlobe(); return }
+          const canvas = document.getElementById('iss-globe')
+          if (canvas) drawGlobe(canvas, parseFloat(data.lat), parseFloat(data.lon))
         },
 
-        activeSection(key) {
-          renderNavTabs(this.navSections, key, (k) => {
-            this.activeSection = k
-            this.activeItemName = ''
+        sectionKey(key) {
+          renderNavTabs(this.store.app.navSections, key, (k) => {
+            this.navigate('/' + KEY_TO_SLUG[k])
           })
+          // Reset group filter to first available
+          const groups = this.availableGroups
+          this.activeGroup = groups.length ? groups[0] : null
+          setTimeout(() => {
+            document.querySelectorAll('.group-tab').forEach((t, i) => {
+              t.classList.toggle('active', i === 0)
+            })
+          }, 30)
+          // Always clean up ISS tracking when switching sections
+          stopISSTracking()
+          stopGlobe()
+          this.store.app.liveISSData = null
+          // Handle sources section - show placeholder in viewer
+          if (this.isSourcesSection) {
+            updateViewer(null)
+            const noModel = document.getElementById('no-model-placeholder')
+            const vlName = document.getElementById('vl-name')
+            const vlSub = document.getElementById('vl-subtitle')
+            const vlBadge = document.getElementById('vl-badge')
+            if (noModel) noModel.classList.add('visible')
+            if (vlName) vlName.textContent = 'Izvori'
+            if (vlSub) vlSub.textContent = 'Linkovi i opisi koriscenih resursa'
+            if (vlBadge) vlBadge.textContent = 'Info'
+            return
+          }
           // After re-render, highlight first item
           setTimeout(() => {
             const first = document.querySelector('.item-btn')
@@ -851,33 +1679,49 @@
 
       methods: {
         selectItem(name) {
-          this.activeItemName = name
+          const slug = KEY_TO_SLUG[this.sectionKey]
+          this.navigate('/' + slug + '/' + encodeURIComponent(name))
+        },
+        selectGroup(name) {
+          this.activeGroup = name
+          const items = this.currentItems.filter(i => i.group === name)
+          if (items.length) this.selectItem(items[0].name)
+          setTimeout(() => {
+            document.querySelectorAll('.group-tab').forEach(t => {
+              t.classList.toggle('active', t.textContent === name)
+            })
+          }, 0)
         }
       },
 
       mount() {
-        // Load data
-        this.sections = window.SECTIONS || {}
-
-        // Set initial active item name
-        const firstSection = this.sections['stations']
-        if (firstSection && firstSection.items.length > 0) {
-          this.activeItemName = firstSection.items[0].name
-        }
-
-        // Initial nav render
-        const sections = Object.entries(this.sections).map(([key, s]) => ({ key, title: s.title }))
-        renderNavTabs(sections, this.activeSection, (key) => {
-          this.activeSection = key
-          this.activeItemName = ''
+        // Render nav tabs
+        renderNavTabs(this.store.app.navSections, this.sectionKey, (key) => {
+          this.navigate('/' + KEY_TO_SLUG[key])
         })
 
-        // Initialize viewer with first item
-        const item = this.currentItem
-        if (item) {
-          updateViewer(item)
-          setTimeout(() => syncItemActive(item.name), 50)
+        // Initialize viewer
+        if (this.isSourcesSection) {
+          const noModel = document.getElementById('no-model-placeholder')
+          const vlName = document.getElementById('vl-name')
+          const vlSub = document.getElementById('vl-subtitle')
+          const vlBadge = document.getElementById('vl-badge')
+          if (noModel) noModel.classList.add('visible')
+          if (vlName) vlName.textContent = 'Izvori'
+          if (vlSub) vlSub.textContent = 'Linkovi i opisi koriscenih resursa'
+          if (vlBadge) vlBadge.textContent = 'Info'
+        } else {
+          const item = this.currentItem
+          if (item) {
+            updateViewer(item)
+            setTimeout(() => syncItemActive(item.name), 50)
+          }
         }
+      },
+
+      unmount() {
+        stopISSTracking()
+        this.store.app.liveISSData = null
       },
 
       view($) {
@@ -886,18 +1730,82 @@
             style: 'min-height: 100%; display: flex; flex-direction: column;',
             children: [
 
+              // Sources page (special layout)
+              {
+                when: $.isSourcesSection,
+                children: [
+                  { div: { class: 'panel-label', text: 'Izvori podataka i resursi' } },
+                  {
+                    div: {
+                      class: 'sources-list',
+                      children: [
+                        {
+                          each: $.currentSources,
+                          as: 'src',
+                          key: 'name',
+                          children: [
+                            {
+                              a: {
+                                class: 'source-card',
+                                bind: { href: $.src.url },
+                                target: '_blank',
+                                rel: 'noopener noreferrer',
+                                children: [
+                                  { div: { class: 'source-icon', text: '🔗' } },
+                                  {
+                                    div: {
+                                      class: 'source-info',
+                                      children: [
+                                        { div: { class: 'source-name', text: $.src.name } },
+                                        { div: { class: 'source-desc', text: $.src.description } },
+                                        { div: { class: 'source-category', text: $.src.category } }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+
               // Object list
               {
-                div: {
-                  style: 'margin-bottom: 0',
-                  children: [
-                    { div: { class: 'panel-label', text: 'Objekti' } },
+                when: $.not.isSourcesSection,
+                children: [{
+                  div: {
+                    style: 'margin-bottom: 0',
+                    children: [
+                      { div: { class: 'panel-label', text: 'Objekti' } },
+                    {
+                      when: $.availableGroups.length,
+                      children: [{
+                        div: {
+                          class: 'group-tabs',
+                          children: [{
+                            each: $.availableGroups,
+                            as: 'grp',
+                            children: [{
+                              button: {
+                                class: 'group-tab',
+                                text: $.grp,
+                                click: 'selectGroup(grp)'
+                              }
+                            }]
+                          }]
+                        }
+                      }]
+                    },
                     {
                       div: {
                         class: 'item-list',
                         children: [
                           {
-                            each: $.currentItems,
+                            each: $.filteredItems,
                             as: 'item',
                             key: 'name',
                             children: [
@@ -907,7 +1815,7 @@
                                   click: 'selectItem(item.name)',
                                   bind: { 'data-name': $.item.name },
                                   children: [
-                                    { span: { class: 'item-dot' } },
+                                    { span: { class: 'item-dot', bind: { 'data-status': $.item.status } } },
                                     {
                                       span: {
                                         children: [
@@ -924,16 +1832,32 @@
                         ]
                       }
                     }
-                  ]
-                }
+                    ]
+                  }
+                }]
               },
 
               { div: { class: 'panel-divider' } },
 
-              // Facts + Description
+              // Status badge + Facts + Description
               {
                 when: $.currentItem,
                 children: [
+                  {
+                    when: $.currentStatus,
+                    children: [
+                      {
+                        div: {
+                          class: 'status-badge',
+                          bind: { 'data-status': $.currentStatus },
+                          children: [
+                            { span: { class: 'status-badge-dot' } },
+                            { span: { text: $.currentStatusText } }
+                          ]
+                        }
+                      }
+                    ]
+                  },
                   {
                     div: {
                       children: [
@@ -973,12 +1897,49 @@
                         { p: { class: 'desc-text', text: $.currentDescription } }
                       ]
                     }
+                  },
+
+                  // Capabilities
+                  {
+                    when: $.currentCapabilities.length,
+                    children: [
+                      { div: { class: 'panel-divider' } },
+                      {
+                        div: {
+                          children: [
+                            { div: { class: 'panel-label', text: 'Mogucnosti' } },
+                            {
+                              div: {
+                                class: 'capabilities-list',
+                                children: [
+                                  {
+                                    each: $.currentCapabilities,
+                                    as: 'cap',
+                                    children: [
+                                      {
+                                        div: {
+                                          class: 'capability-item',
+                                          children: [
+                                            { span: { class: 'capability-dot' } },
+                                            { span: { class: 'capability-text', text: $.cap } }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
                   }
                 ]
               },
 
               {
-                when: $.liveISSData,
+                when: $.hasLiveISSData,
                 children: [
                   { div: { class: 'panel-divider' } },
                   {
@@ -993,6 +1954,7 @@
                             ]
                           }
                         },
+                        { canvas: { id: 'iss-globe' } },
                         {
                           div: {
                             class: 'facts-grid',
@@ -1033,6 +1995,59 @@
                 ]
               },
 
+              // Video resources
+              {
+                when: $.currentVideos.length,
+                children: [
+                  { div: { class: 'panel-divider' } },
+                  {
+                    div: {
+                      children: [
+                        { div: { class: 'panel-label', text: 'Video resursi' } },
+                        {
+                          div: {
+                            class: 'video-list',
+                            children: [
+                              {
+                                each: $.currentVideos,
+                                as: 'video',
+                                children: [
+                                  {
+                                    a: {
+                                      class: 'video-link',
+                                      bind: { href: $.video.url },
+                                      target: '_blank',
+                                      rel: 'noopener noreferrer',
+                                      children: [
+                                        {
+                                          div: {
+                                            class: 'video-play-icon',
+                                            text: '▶'
+                                          }
+                                        },
+                                        {
+                                          div: {
+                                            class: 'video-info',
+                                            children: [
+                                              { div: { class: 'video-title', text: $.video.title } },
+                                              { div: { class: 'video-channel', text: $.video.channel } }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+
               // Official link (root level)
               {
                 when: $.currentItemLink,
@@ -1052,6 +2067,33 @@
                 ]
               }
 
+            ]
+          }
+        }
+      }
+    })
+
+    // ---- BlokJS app (router mount) ----
+    blok.mount('#app', {
+      routes: [
+        { path: '/', component: 'SectionView', guard: 'redirectHome' },
+        { path: '/:section', component: 'SectionView' },
+        { path: '/:section/:item', component: 'SectionView' }
+      ],
+      mode: 'hash',
+
+      guards: {
+        redirectHome() {
+          return '/stanice'
+        }
+      },
+
+      view($) {
+        return {
+          div: {
+            style: 'min-height: 100%; display: flex; flex-direction: column;',
+            children: [
+              { div: { route: true } }
             ]
           }
         }
