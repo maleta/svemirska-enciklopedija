@@ -2,10 +2,11 @@
 <html lang="sr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Svemirska Enciklopedija</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
   <style>
@@ -19,11 +20,11 @@
       --bg: #050a13;
       --cyan: #00d4ff;
       --purple: #7c3aed;
-      --card: rgba(255, 255, 255, 0.04);
-      --border: rgba(0, 212, 255, 0.2);
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(0, 212, 255, 0.25);
       --border-hover: rgba(0, 212, 255, 0.5);
-      --text: #e0e8f0;
-      --text-muted: rgba(224, 232, 240, 0.5);
+      --text: #e8eef4;
+      --text-muted: rgba(224, 232, 240, 0.65);
       --nav-h: 60px;
     }
 
@@ -50,6 +51,7 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh;
     }
 
     /* Nav */
@@ -352,22 +354,24 @@
       border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--text);
       font-family: inherit;
       cursor: pointer;
       transition: all 0.16s ease;
       text-align: left;
       width: 100%;
+      opacity: 0.7;
     }
     .item-btn:hover {
+      opacity: 1;
       background: rgba(255,255,255,0.04);
-      color: rgba(224,232,240,0.85);
       border-color: var(--border);
     }
     .item-btn.active {
       background: rgba(0, 212, 255, 0.07);
       border-color: rgba(0,212,255,0.3);
       color: var(--cyan);
+      opacity: 1;
     }
     .item-dot {
       width: 7px;
@@ -388,6 +392,10 @@
     .item-dot[data-status="retired"] {
       background: #6b7280;
     }
+    .item-dot[data-status="planned"] {
+      background: #3b82f6;
+      box-shadow: 0 0 4px rgba(59,130,246,0.4);
+    }
     .item-btn.active .item-dot[data-status="active"] {
       box-shadow: 0 0 8px rgba(34,197,94,0.6);
     }
@@ -398,6 +406,9 @@
       background: #9ca3af;
       box-shadow: 0 0 6px rgba(156,163,175,0.3);
     }
+    .item-btn.active .item-dot[data-status="planned"] {
+      box-shadow: 0 0 8px rgba(59,130,246,0.6);
+    }
     .item-name {
       font-size: 14px;
       font-weight: 500;
@@ -405,9 +416,16 @@
     }
     .item-sub {
       font-size: 11px;
-      opacity: 0.55;
+      opacity: 0.65;
       margin-top: 2px;
       font-weight: 400;
+    }
+    .item-year {
+      font-size: 10px;
+      opacity: 0.45;
+      font-weight: 500;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
     .group-tabs {
       display: flex;
@@ -521,12 +539,20 @@
     .status-badge[data-status="retired"] .status-badge-dot {
       background: #6b7280;
     }
+    .status-badge[data-status="planned"] {
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.25);
+      color: #93c5fd;
+    }
+    .status-badge[data-status="planned"] .status-badge-dot {
+      background: #3b82f6;
+    }
 
     /* Description */
     .desc-text {
       font-size: 13.5px;
       line-height: 1.8;
-      color: rgba(224, 232, 240, 0.72);
+      color: rgba(224, 232, 240, 0.82);
       font-weight: 400;
     }
 
@@ -587,10 +613,60 @@
     .capability-text {
       font-size: 12.5px;
       line-height: 1.4;
-      color: rgba(224,232,240,0.75);
+      color: rgba(224,232,240,0.85);
     }
 
-    /* Sources page */
+    /* Sources overlay */
+    .sources-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5,10,19,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .sources-panel {
+      width: 420px;
+      max-width: 90vw;
+      height: 100%;
+      background: rgba(10,16,28,0.97);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 24px 20px;
+      animation: slideIn 0.2s ease-out;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .sources-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .sources-panel-header .panel-label {
+      margin-bottom: 0;
+    }
+    .sources-close {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .sources-close:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
     .sources-list {
       display: flex;
       flex-direction: column;
@@ -741,6 +817,25 @@
     .fact-card.fact-live .fact-value {
       color: #86efac;
     }
+    .iss-globe-wrapper {
+      position: relative;
+    }
+    .iss-loading-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5,10,19,0.6);
+      border-radius: 50%;
+    }
+    .iss-loading-text {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: rgba(34,197,94,0.5);
+      animation: livepulse 1.4s ease-in-out infinite;
+    }
 
     /* ISS Globe */
     #iss-globe {
@@ -843,7 +938,7 @@
       #viewer-label { bottom: 10px; left: 14px; }
       #viewer-label .vl-name { font-size: 18px; }
       #viewer-label .vl-badge { font-size: 8px; padding: 2px 7px 2px 5px; }
-      #app { padding: 14px 12px; }
+      #app { padding: 14px 12px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
       .panel-label { font-size: 9px; letter-spacing: 1.5px; }
       .facts-grid { grid-template-columns: 1fr; gap: 4px; }
       .fact-card { padding: 9px 11px; }
@@ -981,6 +1076,7 @@
   <script src="sections/pioneers.js"></script>
   <script src="sections/izvori.js"></script>
 
+  <script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@maleta/blokjs/dist/blokjs.min.js"></script>
 
   <script>
@@ -1053,18 +1149,40 @@
       if (item.sketchfabId) {
         sfContainer.style.display = 'block'
         mv.style.display = 'none'
-        loading.classList.add('hidden')
+        loading.classList.remove('hidden')
         vlBadge.textContent = 'Sketchfab 3D'
-        sfFrame.src = `https://sketchfab.com/models/${item.sketchfabId}/embed?autostart=1&ui_infos=0&ui_controls=1&ui_stop=0&transparent=0`
+        sfFrame.src = ''
+        const client = new Sketchfab('1.12.1', sfFrame)
+        client.init(item.sketchfabId, {
+          autostart: 1,
+          transparent: 1,
+          ui_infos: 0,
+          ui_controls: 1,
+          ui_stop: 0,
+          success: function (api) {
+            api.addEventListener('viewerready', function () {
+              api.setBackground({ transparent: true })
+              loading.classList.add('hidden')
+            })
+          },
+          error: function () {
+            loading.classList.add('hidden')
+          }
+        })
       } else if (item.modelUrl) {
         sfContainer.style.display = 'none'
         mv.style.display = 'block'
-        loading.classList.remove('hidden')
         vlBadge.textContent = '3D model'
-        mv.setAttribute('src', item.modelUrl)
-        const onLoad = () => loading.classList.add('hidden')
-        mv.addEventListener('load', onLoad, { once: true })
-        mv.addEventListener('error', onLoad, { once: true })
+        const sameSrc = mv.getAttribute('src') === item.modelUrl
+        if (sameSrc) {
+          loading.classList.add('hidden')
+        } else {
+          loading.classList.remove('hidden')
+          mv.setAttribute('src', item.modelUrl)
+          const onLoad = () => loading.classList.add('hidden')
+          mv.addEventListener('load', onLoad, { once: true })
+          mv.addEventListener('error', onLoad, { once: true })
+        }
       } else {
         sfContainer.style.display = 'none'
         mv.style.display = 'none'
@@ -1258,7 +1376,7 @@
           container.appendChild(spacer)
         }
         const btn = document.createElement('button')
-        btn.className = 'nav-tab' + (key === activeKey ? ' active' : '')
+        btn.className = 'nav-tab' + (key !== 'izvori' && key === activeKey ? ' active' : '')
         btn.textContent = title
         btn.addEventListener('click', () => onSelect(key))
         container.appendChild(btn)
@@ -1457,12 +1575,6 @@
     function stopGlobe() {}
 
     // Update item button active state after BlokJS re-renders
-    function syncItemActive(activeName) {
-      document.querySelectorAll('.item-btn').forEach(btn => {
-        const isActive = btn.dataset.name === activeName
-        btn.classList.toggle('active', isActive)
-      })
-    }
 
     // ---- ISS live tracking ----
     let issInterval = null
@@ -1488,6 +1600,20 @@
       if (issInterval) { clearInterval(issInterval); issInterval = null }
     }
 
+    // ---- Slugify helper ----
+    function slugify(str) {
+      if (!str) return ''
+      return str.toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+    }
+
+    function firstSortedItem(section) {
+      if (!section || !section.items || !section.items.length) return null
+      return section.items.slice().sort((a, b) => (b.year || 0) - (a.year || 0))[0]
+    }
+
     // ---- Route slug mappings ----
     const SLUG_TO_KEY = { 'stanice': 'stations', 'teleskopi': 'telescopes', 'mars': 'mars', 'mesec': 'moon', 'planete': 'planets', 'mala-tela': 'smallbodies', 'pioniri': 'pioneers', 'izvori': 'izvori', 'roveri': 'mars', 'sonde': 'planets', 'duboki-svemir': 'pioneers', 'orbiteri': 'moon' }
     const KEY_TO_SLUG = { 'stations': 'stanice', 'telescopes': 'teleskopi', 'mars': 'mars', 'moon': 'mesec', 'planets': 'planete', 'smallbodies': 'mala-tela', 'pioneers': 'pioniri', 'izvori': 'izvori' }
@@ -1496,7 +1622,8 @@
     blok.store('app', {
       state: {
         sections: window.SECTIONS || {},
-        liveISSData: null
+        liveISSData: null,
+        showSources: false
       },
       computed: {
         navSections() {
@@ -1510,58 +1637,66 @@
 
     // ---- SectionView component ----
     blok.component('SectionView', {
-      state: {
-        activeGroup: null
-      },
       computed: {
         sectionKey() {
           const slug = this.route.params.section
-          return SLUG_TO_KEY[slug] || 'stations'
+          const key = SLUG_TO_KEY[slug] || 'stations'
+          return key === 'izvori' ? 'stations' : key
         },
         currentSection() {
           return this.store.app.sections[this.sectionKey] || null
         },
-        currentItem() {
-          if (!this.currentSection) return null
-          const items = this.currentSection.items
-          if (!items) return null
-          const itemParam = this.route.params.item
-          if (itemParam) {
-            const decoded = decodeURIComponent(itemParam)
-            const found = items.find(i => i.name === decoded)
-            if (found) return found
-          }
-          return items[0] || null
-        },
         currentItems() {
           if (!this.currentSection) return []
           return (this.currentSection.items || []).slice().sort((a, b) => (b.year || 0) - (a.year || 0))
+        },
+        currentItem() {
+          if (!this.currentSection) return null
+          const items = this.currentItems
+          if (!items.length) return null
+          const itemParam = this.route.params.item
+          if (itemParam) {
+            const decoded = decodeURIComponent(itemParam)
+            const found = items.find(i => slugify(i.name) === decoded)
+            if (found) return found
+          }
+          return items[0]
+        },
+        activeGroup() {
+          if (this.currentItem && this.currentItem.group) return this.currentItem.group
+          if (!this.currentSection) return null
+          const items = this.currentSection.items || []
+          for (const item of items) {
+            if (item.group) return item.group
+          }
+          return null
         },
         availableGroups() {
           if (!this.currentSection) return []
           const items = this.currentSection.items || []
           const seen = new Set()
           const groups = []
+          const active = this.activeGroup
           for (const item of items) {
             if (item.group && !seen.has(item.group)) {
               seen.add(item.group)
-              groups.push(item.group)
+              groups.push({ name: item.group, cls: item.group === active ? 'group-tab active' : 'group-tab' })
             }
           }
           return groups
         },
         filteredItems() {
           const items = this.currentItems
-          if (!this.activeGroup) return items
-          return items.filter(i => i.group === this.activeGroup)
+          const filtered = this.activeGroup ? items.filter(i => i.group === this.activeGroup) : items
+          const activeName = this.currentItem ? this.currentItem.name : ''
+          return filtered.map(i => ({...i, cls: i.name === activeName ? 'item-btn active' : 'item-btn'}))
         },
-        isSourcesSection() {
-          if (!this.currentSection) return false
-          return this.currentSection.type === 'sources'
+        showSources() {
+          return this.store.app.showSources
         },
         currentSources() {
-          if (!this.currentSection) return []
-          return this.currentSection.sources || []
+          const src = this.store.app.sections['izvori']
+          return src ? src.sources || [] : []
         },
         currentFacts() {
           if (!this.currentItem) return []
@@ -1572,7 +1707,7 @@
           return this.currentItem.status || ''
         },
         currentStatusText() {
-          const map = { active: 'Aktivan', yellow: 'Ogranicen rad', retired: 'Zavrsena misija' }
+          const map = { active: 'Aktivan', yellow: 'Ogranicen rad', retired: 'Zavrsena misija', planned: 'Planirana misija' }
           return map[this.currentStatus] || ''
         },
         currentDescription() {
@@ -1603,25 +1738,24 @@
           if (!this.store.app.liveISSData) return ''
           return `${this.store.app.liveISSData.velocity} km/h`
         },
+        isISSSelected() {
+          return this.currentItem && this.currentItem.name === 'ISS'
+        },
+        isISSLoading() {
+          return this.currentItem && this.currentItem.name === 'ISS' && !this.store.app.liveISSData
+        },
         hasLiveISSData() {
           return this.store.app.liveISSData !== null
         },
         liveISSData() {
           return this.store.app.liveISSData
-        }
+        },
       },
 
       watch: {
         currentItem(item) {
-          if (this.isSourcesSection) {
-            updateViewer(null)
-            stopISSTracking()
-            this.store.app.liveISSData = null
-            return
-          }
           if (!item) return
           updateViewer(item)
-          setTimeout(() => syncItemActive(item.name), 0)
           if (item.name === 'ISS') {
             startISSTracking(this.store.app)
           } else {
@@ -1639,82 +1773,64 @@
 
         sectionKey(key) {
           renderNavTabs(this.store.app.navSections, key, (k) => {
-            this.navigate('/' + KEY_TO_SLUG[k])
+            if (k === 'izvori') {
+              this.store.app.showSources = !this.store.app.showSources
+              return
+            }
+            this.store.app.showSources = false
+            const section = this.store.app.sections[k]
+            const firstItem = firstSortedItem(section)
+            const path = '/' + KEY_TO_SLUG[k] + (firstItem ? '/' + slugify(firstItem.name) : '')
+            this.navigate(path)
           })
-          // Reset group filter to first available
-          const groups = this.availableGroups
-          this.activeGroup = groups.length ? groups[0] : null
-          setTimeout(() => {
-            document.querySelectorAll('.group-tab').forEach((t, i) => {
-              t.classList.toggle('active', i === 0)
-            })
-          }, 30)
-          // Always clean up ISS tracking when switching sections
           stopISSTracking()
           stopGlobe()
           this.store.app.liveISSData = null
-          // Handle sources section - show placeholder in viewer
-          if (this.isSourcesSection) {
-            updateViewer(null)
-            const noModel = document.getElementById('no-model-placeholder')
-            const vlName = document.getElementById('vl-name')
-            const vlSub = document.getElementById('vl-subtitle')
-            const vlBadge = document.getElementById('vl-badge')
-            if (noModel) noModel.classList.add('visible')
-            if (vlName) vlName.textContent = 'Izvori'
-            if (vlSub) vlSub.textContent = 'Linkovi i opisi koriscenih resursa'
-            if (vlBadge) vlBadge.textContent = 'Info'
-            return
-          }
-          // After re-render, highlight first item
-          setTimeout(() => {
-            const first = document.querySelector('.item-btn')
-            if (first) {
-              document.querySelectorAll('.item-btn').forEach(b => b.classList.remove('active'))
-              first.classList.add('active')
-            }
-          }, 30)
         }
       },
 
       methods: {
         selectItem(name) {
           const slug = KEY_TO_SLUG[this.sectionKey]
-          this.navigate('/' + slug + '/' + encodeURIComponent(name))
+          this.navigate('/' + slug + '/' + slugify(name))
         },
         selectGroup(name) {
-          this.activeGroup = name
           const items = this.currentItems.filter(i => i.group === name)
           if (items.length) this.selectItem(items[0].name)
-          setTimeout(() => {
-            document.querySelectorAll('.group-tab').forEach(t => {
-              t.classList.toggle('active', t.textContent === name)
-            })
-          }, 0)
+        },
+        closeSources() {
+          this.store.app.showSources = false
+        },
+        stopProp(e) {
+          e.stopPropagation()
         }
       },
 
       mount() {
         // Render nav tabs
         renderNavTabs(this.store.app.navSections, this.sectionKey, (key) => {
-          this.navigate('/' + KEY_TO_SLUG[key])
+          if (key === 'izvori') {
+            this.store.app.showSources = !this.store.app.showSources
+            return
+          }
+          this.store.app.showSources = false
+          const section = this.store.app.sections[key]
+          const firstItem = firstSortedItem(section)
+          const path = '/' + KEY_TO_SLUG[key] + (firstItem ? '/' + slugify(firstItem.name) : '')
+          this.navigate(path)
         })
 
-        // Initialize viewer
-        if (this.isSourcesSection) {
-          const noModel = document.getElementById('no-model-placeholder')
-          const vlName = document.getElementById('vl-name')
-          const vlSub = document.getElementById('vl-subtitle')
-          const vlBadge = document.getElementById('vl-badge')
-          if (noModel) noModel.classList.add('visible')
-          if (vlName) vlName.textContent = 'Izvori'
-          if (vlSub) vlSub.textContent = 'Linkovi i opisi koriscenih resursa'
-          if (vlBadge) vlBadge.textContent = 'Info'
-        } else {
+        {
           const item = this.currentItem
           if (item) {
+            // If URL doesn't have item slug, redirect to include it
+            if (!this.route.params.item) {
+              const slug = KEY_TO_SLUG[this.sectionKey]
+              this.navigate('/' + slug + '/' + slugify(item.name), { replace: true })
+              return
+            }
             updateViewer(item)
-            setTimeout(() => syncItemActive(item.name), 50)
+            if (item.name === 'ISS') startISSTracking(this.store.app)
           }
         }
       },
@@ -1730,53 +1846,8 @@
             style: 'min-height: 100%; display: flex; flex-direction: column;',
             children: [
 
-              // Sources page (special layout)
-              {
-                when: $.isSourcesSection,
-                children: [
-                  { div: { class: 'panel-label', text: 'Izvori podataka i resursi' } },
-                  {
-                    div: {
-                      class: 'sources-list',
-                      children: [
-                        {
-                          each: $.currentSources,
-                          as: 'src',
-                          key: 'name',
-                          children: [
-                            {
-                              a: {
-                                class: 'source-card',
-                                bind: { href: $.src.url },
-                                target: '_blank',
-                                rel: 'noopener noreferrer',
-                                children: [
-                                  { div: { class: 'source-icon', text: '🔗' } },
-                                  {
-                                    div: {
-                                      class: 'source-info',
-                                      children: [
-                                        { div: { class: 'source-name', text: $.src.name } },
-                                        { div: { class: 'source-desc', text: $.src.description } },
-                                        { div: { class: 'source-category', text: $.src.category } }
-                                      ]
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-
               // Object list
               {
-                when: $.not.isSourcesSection,
-                children: [{
                   div: {
                     style: 'margin-bottom: 0',
                     children: [
@@ -1791,9 +1862,9 @@
                             as: 'grp',
                             children: [{
                               button: {
-                                class: 'group-tab',
-                                text: $.grp,
-                                click: 'selectGroup(grp)'
+                                class: $.grp.cls,
+                                text: $.grp.name,
+                                click: 'selectGroup(grp.name)'
                               }
                             }]
                           }]
@@ -1811,19 +1882,20 @@
                             children: [
                               {
                                 button: {
-                                  class: 'item-btn',
+                                  class: $.item.cls,
                                   click: 'selectItem(item.name)',
-                                  bind: { 'data-name': $.item.name },
                                   children: [
                                     { span: { class: 'item-dot', bind: { 'data-status': $.item.status } } },
                                     {
                                       span: {
+                                        style: 'flex:1;min-width:0;',
                                         children: [
                                           { div: { class: 'item-name', text: $.item.name } },
                                           { div: { class: 'item-sub', text: $.item.subtitle } }
                                         ]
                                       }
-                                    }
+                                    },
+                                    { span: { class: 'item-year', text: $.item.year } }
                                   ]
                                 }
                               }
@@ -1834,7 +1906,6 @@
                     }
                     ]
                   }
-                }]
               },
 
               { div: { class: 'panel-divider' } },
@@ -1939,7 +2010,7 @@
               },
 
               {
-                when: $.hasLiveISSData,
+                when: $.isISSSelected,
                 children: [
                   { div: { class: 'panel-divider' } },
                   {
@@ -1954,7 +2025,25 @@
                             ]
                           }
                         },
-                        { canvas: { id: 'iss-globe' } },
+                        {
+                          div: {
+                            class: 'iss-globe-wrapper',
+                            children: [
+                              { canvas: { id: 'iss-globe' } },
+                              {
+                                when: $.isISSLoading,
+                                children: [{
+                                  div: {
+                                    class: 'iss-loading-overlay',
+                                    children: [
+                                      { div: { class: 'iss-loading-text', text: 'UCITAVANJE...' } }
+                                    ]
+                                  }
+                                }]
+                              }
+                            ]
+                          }
+                        },
                         {
                           div: {
                             class: 'facts-grid',
@@ -1964,7 +2053,7 @@
                                   class: 'fact-card fact-live',
                                   children: [
                                     { div: { class: 'fact-label', text: 'Lat / Lon' } },
-                                    { div: { class: 'fact-value', text: $.liveLatLon } }
+                                    { div: { class: 'fact-value', text: $.hasLiveISSData ? $.liveLatLon : '-' } }
                                   ]
                                 }
                               },
@@ -1973,7 +2062,7 @@
                                   class: 'fact-card fact-live',
                                   children: [
                                     { div: { class: 'fact-label', text: 'Visina' } },
-                                    { div: { class: 'fact-value', text: $.liveAltitude } }
+                                    { div: { class: 'fact-value', text: $.hasLiveISSData ? $.liveAltitude : '-' } }
                                   ]
                                 }
                               },
@@ -1982,7 +2071,7 @@
                                   class: 'fact-card fact-live',
                                   children: [
                                     { div: { class: 'fact-label', text: 'Brzina' } },
-                                    { div: { class: 'fact-value', text: $.liveVelocity } }
+                                    { div: { class: 'fact-value', text: $.hasLiveISSData ? $.liveVelocity : '-' } }
                                   ]
                                 }
                               }
@@ -2065,6 +2154,73 @@
                     }
                   }
                 ]
+              },
+
+              // Sources overlay
+              {
+                when: $.showSources,
+                children: [
+                  {
+                    div: {
+                      class: 'sources-overlay',
+                      click: 'closeSources',
+                      children: [
+                        {
+                          div: {
+                            class: 'sources-panel',
+                            click: 'stopProp',
+                            children: [
+                              {
+                                div: {
+                                  class: 'sources-panel-header',
+                                  children: [
+                                    { div: { class: 'panel-label', text: 'Izvori podataka i resursi' } },
+                                    { button: { class: 'sources-close', text: '✕', click: 'closeSources' } }
+                                  ]
+                                }
+                              },
+                              {
+                                div: {
+                                  class: 'sources-list',
+                                  children: [
+                                    {
+                                      each: $.currentSources,
+                                      as: 'src',
+                                      key: 'name',
+                                      children: [
+                                        {
+                                          a: {
+                                            class: 'source-card',
+                                            bind: { href: $.src.url },
+                                            target: '_blank',
+                                            rel: 'noopener noreferrer',
+                                            children: [
+                                              { div: { class: 'source-icon', text: '🔗' } },
+                                              {
+                                                div: {
+                                                  class: 'source-info',
+                                                  children: [
+                                                    { div: { class: 'source-name', text: $.src.name } },
+                                                    { div: { class: 'source-desc', text: $.src.description } },
+                                                    { div: { class: 'source-category', text: $.src.category } }
+                                                  ]
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
 
             ]
@@ -2084,7 +2240,9 @@
 
       guards: {
         redirectHome() {
-          return '/stanice'
+          const section = window.SECTIONS['stations']
+          const firstItem = firstSortedItem(section)
+          return '/stanice' + (firstItem ? '/' + slugify(firstItem.name) : '')
         }
       },
 

@@ -615,7 +615,7 @@ window.SECTIONS['telescopes'] = {
       group: 'Opticki i infracrveni',
       name: 'Nancy Grace Roman',
       subtitle: 'Sirokougaoni infracrveni svemirski teleskop',
-      status: 'yellow',
+      status: 'planned',
       year: 2027,
       sketchfabId: 'e7e33aaa0fc241d38598266139d70eb0',
       scaleH: 4.0,

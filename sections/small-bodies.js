@@ -412,7 +412,7 @@ window.SECTIONS['smallbodies'] = {
       group: 'Komete',
       name: 'Comet Interceptor',
       subtitle: 'Presretanje dinamicki nove komete',
-      status: 'yellow',
+      status: 'planned',
       year: 2029,
       sketchfabId: null,
       scaleH: 3.0,

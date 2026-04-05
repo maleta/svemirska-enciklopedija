@@ -20,7 +20,7 @@ window.SECTIONS['pioneers'] = {
         { label: 'Signal (kasnjenje)', value: '>23 sata' },
         { label: 'Agencija', value: 'NASA JPL' }
       ],
-      description: 'Voyager 1 je najudaljeniji vestacki objekat koji je ikad napravio covek. Lansiran 1977, usao je u medjuzvezdani prostor 2012. godine - prvi put da je sonda napustila Suncev sistem. I dalje salje podatke sa udaljenosti vece od 24 milijarde kilometara, ali signal putuje vise od 22 sata da stigne do Zemlje. Na brodu nosi zlatnu plocu sa pozdravom covecanstva namenjenu potencijalnim vandzemaljskim civilizacijama.',
+      description: 'Voyager 1 je najudaljeniji vestacki objekat koji je ikad napravio covek. Lansiran 1977, presao je heliopauzu i usao u medjuzvezdani prostor 2012. godine, ali tehnicko gledano nije napustio Suncev sistem - Ortov oblak, najudaljeniji deo Suncevog sistema, prostire se do oko 100.000 astronomskih jedinica, dok je Voyager 1 na oko 165 AU. I dalje salje podatke sa udaljenosti vece od 24 milijarde kilometara, ali signal putuje vise od 22 sata da stigne do Zemlje. Na brodu nosi zlatnu plocu sa pozdravom covecanstva namenjenu potencijalnim vandzemaljskim civilizacijama.',
       capabilities: [
         'Zlatna ploca sa pozdravom covecanstva',
         'PLS detektor plazme',
